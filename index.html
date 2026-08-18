@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypothetically Speaking 🎟️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<main id="app">
+
+  <!-- STEP DOTS (shown once past the question) -->
+  <nav class="punchcard" id="punchcard" aria-label="Progress" hidden>
+    <div class="punch" data-step="venue"><span></span><label>Venue</label></div>
+    <div class="punch" data-step="movies"><span></span><label>Movies</label></div>
+    <div class="punch" data-step="schedule"><span></span><label>Times</label></div>
+    <div class="punch" data-step="transport"><span></span><label>Ride</label></div>
+    <div class="punch" data-step="summary"><span></span><label>Confirm</label></div>
+  </nav>
+
+  <!-- SCREEN: INTRO -->
+  <section class="screen active" data-screen="intro">
+    <div class="marquee-lights" aria-hidden="true"></div>
+    <div class="ticket ticket--solo">
+      <div class="ticket-stub"><span>ADMIT&nbsp;ONE</span></div>
+      <div class="ticket-divider" aria-hidden="true"></div>
+      <div class="ticket-body intro-body">
+        <p class="eyebrow">Now Showing</p>
+        <h1 class="display-title">Hypothetically<br>Speaking</h1>
+        <p class="subcopy">a very short film pitch, presented in one sitting</p>
+        <button class="btn btn-primary" id="btn-intro-next">Next <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN: THE QUESTION -->
+  <section class="screen" data-screen="question">
+    <div class="ticket ticket--solo">
+      <div class="ticket-stub"><span>SCENE&nbsp;ONE</span></div>
+      <div class="ticket-divider" aria-hidden="true"></div>
+      <div class="ticket-body">
+        <p class="eyebrow">The Pitch</p>
+        <h2 class="q-title">Would you like to go on a movie date with me… platonically? 🍿</h2>
+        <p class="q-sub" id="dodge-caption">No pressure. Truly.</p>
+        <div class="choice-stage" id="choice-stage">
+          <button class="btn btn-primary btn-yes" id="btn-yes">Yes 💛</button>
+          <button class="btn btn-ghost btn-no" id="btn-no">No</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: PRETTY PLEASE -->
+  <div class="modal-overlay" id="modal-please" hidden>
+    <div class="modal-card">
+      <p class="modal-emoji">🥺</p>
+      <h3>Pretty, pretty please?</h3>
+      <p>Just one popcorn-sized outing. That's all I'm asking.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-please-yes">Okay, fine — yes 💛</button>
+        <button class="btn btn-ghost" id="btn-please-no">Still no</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: SAD -->
+  <section class="screen" data-screen="sad">
+    <div class="ticket ticket--solo">
+      <div class="ticket-stub"><span>END&nbsp;SCENE</span></div>
+      <div class="ticket-divider" aria-hidden="true"></div>
+      <div class="ticket-body">
+        <p class="sad-emoji">🎬💔</p>
+        <h2>That's okay.</h2>
+        <p class="q-sub">No pressure at all — the offer just quietly closes its curtains. Thanks for hearing the pitch.</p>
+        <button class="btn btn-ghost" id="btn-reconsider">Wait — actually, yes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN: VENUE -->
+  <section class="screen" data-screen="venue">
+    <div class="ticket">
+      <div class="ticket-stub"><span>SCENE&nbsp;TWO</span></div>
+      <div class="ticket-divider" aria-hidden="true"></div>
+      <div class="ticket-body">
+        <p class="eyebrow">Step 1 of 5 — Pick a mall</p>
+        <h2 class="step-title">Where should we watch?</h2>
+        <div class="option-grid venue-grid">
+          <button class="option-card" data-venue="SM">
+            <span class="option-icon">🏬</span>
+            <span class="option-name">SM</span>
+            <span class="option-sub">SM City Bacolod</span>
+          </button>
+          <button class="option-card" data-venue="Ayala">
+            <span class="option-icon">🏙️</span>
+            <span class="option-name">Ayala</span>
+            <span class="option-sub">Ayala Malls Capitol Central</span>
+          </button>
+        </div>
+        <div class="nav-row">
+          <button class="btn btn-link" data-back="question">← back</button>
+          <button class="btn btn-primary" id="btn-venue-next" disabled>Next <span class="arrow">→</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN: MOVIES -->
+  <section class="screen" data-screen="movies">
+    <div class="ticket">
+      <div class="ticket-stub"><span>SCENE&nbsp;THREE</span></div>
+      <div class="ticket-divider" aria-hidden="true"></div>
+      <div class="ticket-body">
+        <p class="eyebrow">Step 2 of 5 — Build the lineup</p>
+        <h2 class="step-title">Pick 1, 2, or all 3</h2>
+        <div class="option-grid movies-grid" id="movies-grid"></div>
+        <p class="movie-count" id="movie-count">0 selected</p>
+        <div class="nav-row">
+          <button class="btn btn-link" data-back="venue">← back</button>
+          <button class="btn btn-primary" id="btn-movies-next" disabled>Next <span class="arrow">→</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN: SCHEDULE -->
+  <section class="screen" data-screen="schedule">
+    <div class="ticket">
+      <div class="ticket-stub"><span>SCENE&nbsp;FOUR</span></div>
+      <div class="ticket-divider" aria-hidden="true"></div>
+      <div class="ticket-body">
+        <p class="eyebrow">Step 3 of 5 — Lock the schedule</p>
+        <h2 class="step-title">When's the marathon?</h2>
+        <p class="q-sub">Each pick gets its own date and showtime, just like booking them separately.</p>
+        <div class="schedule-list" id="schedule-list"></div>
+        <p class="schedule-note">Showtimes are sample slots based on typical <span id="schedule-venue-name">cinema</span> listings — worth double-checking the exact schedule closer to the date.</p>
+        <div class="nav-row">
+          <button class="btn btn-link" data-back="movies">← back</button>
+          <button class="btn btn-primary" id="btn-schedule-next" disabled>Next <span class="arrow">→</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN: TRANSPORT -->
+  <section class="screen" data-screen="transport">
+    <div class="ticket">
+      <div class="ticket-stub"><span>SCENE&nbsp;FIVE</span></div>
+      <div class="ticket-divider" aria-hidden="true"></div>
+      <div class="ticket-body">
+        <p class="eyebrow">Step 4 of 5 — Getting there</p>
+        <h2 class="step-title">How do we do transport?</h2>
+        <div class="option-grid transport-grid">
+          <button class="option-card" data-transport="pickup">
+            <span class="option-icon">🚗</span>
+            <span class="option-name">I'll pick you up</span>
+            <span class="option-sub">Swing by your place, ride over together</span>
+          </button>
+          <button class="option-card" data-transport="meet">
+            <span class="option-icon">📍</span>
+            <span class="option-name">We meet there</span>
+            <span class="option-sub">See you at the entrance</span>
+          </button>
+        </div>
+        <div class="nav-row">
+          <button class="btn btn-link" data-back="schedule">← back</button>
+          <button class="btn btn-primary" id="btn-transport-next" disabled>Next <span class="arrow">→</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN: SUMMARY -->
+  <section class="screen" data-screen="summary">
+    <div class="ticket">
+      <div class="ticket-stub"><span>FINAL&nbsp;CUT</span></div>
+      <div class="ticket-divider" aria-hidden="true"></div>
+      <div class="ticket-body">
+        <p class="eyebrow">Step 5 of 5 — Before we roll credits</p>
+        <h2 class="step-title">Here's the plan</h2>
+        <dl class="recap" id="recap"></dl>
+        <div class="nav-row">
+          <button class="btn btn-link" data-back="transport">← back</button>
+          <button class="btn btn-primary" id="btn-confirm">Confirm the date 💌</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN: CELEBRATE -->
+  <section class="screen" data-screen="celebrate">
+    <div class="marquee-lights" aria-hidden="true"></div>
+    <div class="confetti-field" id="confetti-field" aria-hidden="true"></div>
+    <div class="ticket ticket--solo">
+      <div class="ticket-stub"><span>IT'S&nbsp;A&nbsp;DATE</span></div>
+      <div class="ticket-divider" aria-hidden="true"></div>
+      <div class="ticket-body">
+        <p class="eyebrow">Confirmed</p>
+        <h2 class="celebrate-title">It's a date! 🎉</h2>
+        <dl class="recap" id="recap-final"></dl>
+        <p class="q-sub">Can't wait — see you at the movies.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
