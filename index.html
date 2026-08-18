@@ -4,20 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hypothetically Speaking 🎟️</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="grain"></div>
+<div class="curtain curtain-left" aria-hidden="true"></div>
+<div class="curtain curtain-right" aria-hidden="true"></div>
+
+<div class="nebula" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
+<div class="starfield" aria-hidden="true"></div>
+<span class="shooting-star" aria-hidden="true"></span>
+<span class="shooting-star" aria-hidden="true"></span>
+<span class="shooting-star" aria-hidden="true"></span>
+<span class="shooting-star" aria-hidden="true"></span>
+<span class="shooting-star" aria-hidden="true"></span>
+<span class="shooting-star" aria-hidden="true"></span>
+<span class="shooting-star" aria-hidden="true"></span>
+<span class="shooting-star" aria-hidden="true"></span>
+
+<div class="skyline-glow" aria-hidden="true"></div>
+<svg class="skyline" aria-hidden="true" viewBox="0 0 1600 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="winA" width="18" height="22" patternUnits="userSpaceOnUse">
+      <rect width="18" height="22" fill="#070812"/>
+      <rect x="4" y="5" width="5" height="7" fill="#F2A65A" opacity=".5"/>
+    </pattern>
+    <pattern id="winB" width="16" height="20" patternUnits="userSpaceOnUse">
+      <rect width="16" height="20" fill="#070812"/>
+      <rect x="3" y="4" width="4" height="6" fill="#FF7597" opacity=".38"/>
+    </pattern>
+    <pattern id="winC" width="20" height="24" patternUnits="userSpaceOnUse">
+      <rect width="20" height="24" fill="#070812"/>
+      <rect x="5" y="6" width="5" height="7" fill="#F2A65A" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="0"    y="120" width="90"  height="140" fill="url(#winA)"/>
+  <rect x="95"   y="60"  width="60"  height="200" fill="url(#winB)"/>
+  <rect x="160"  y="160" width="110" height="100" fill="url(#winC)"/>
+  <rect x="275"  y="80"  width="70"  height="180" fill="url(#winA)"/>
+  <rect x="350"  y="110" width="130" height="150" fill="url(#winB)"/>
+  <rect x="485"  y="40"  width="55"  height="220" fill="url(#winC)"/>
+  <rect x="545"  y="140" width="95"  height="120" fill="url(#winA)"/>
+  <rect x="645"  y="70"  width="80"  height="190" fill="url(#winB)"/>
+  <rect x="730"  y="150" width="140" height="110" fill="url(#winC)"/>
+  <rect x="875"  y="50"  width="65"  height="210" fill="url(#winA)"/>
+  <rect x="945"  y="110" width="100" height="150" fill="url(#winB)"/>
+  <rect x="1050" y="90"  width="75"  height="170" fill="url(#winC)"/>
+  <rect x="1130" y="130" width="120" height="130" fill="url(#winA)"/>
+  <rect x="1255" y="60"  width="60"  height="200" fill="url(#winB)"/>
+  <rect x="1320" y="150" width="105" height="110" fill="url(#winC)"/>
+  <rect x="1430" y="80"  width="85"  height="180" fill="url(#winA)"/>
+  <rect x="1520" y="120" width="80"  height="140" fill="url(#winB)"/>
+  <g class="skyline-flicker">
+    <rect x="18" y="150" width="5" height="7" fill="#F2A65A" style="animation-delay:.2s"/>
+    <rect x="112" y="90" width="4" height="6" fill="#FF7597" style="animation-delay:1.6s"/>
+    <rect x="300" y="115" width="5" height="7" fill="#F2A65A" style="animation-delay:2.8s"/>
+    <rect x="400" y="145" width="4" height="6" fill="#FF7597" style="animation-delay:.9s"/>
+    <rect x="505" y="70" width="5" height="7" fill="#F2A65A" style="animation-delay:3.6s"/>
+    <rect x="670" y="105" width="4" height="6" fill="#FF7597" style="animation-delay:1.2s"/>
+    <rect x="770" y="180" width="5" height="7" fill="#F2A65A" style="animation-delay:2.1s"/>
+    <rect x="900" y="85" width="4" height="6" fill="#FF7597" style="animation-delay:4.2s"/>
+    <rect x="975" y="145" width="5" height="7" fill="#F2A65A" style="animation-delay:.5s"/>
+    <rect x="1160" y="165" width="5" height="7" fill="#F2A65A" style="animation-delay:3.1s"/>
+    <rect x="1350" y="185" width="4" height="6" fill="#FF7597" style="animation-delay:1.9s"/>
+    <rect x="1460" y="115" width="5" height="7" fill="#F2A65A" style="animation-delay:2.5s"/>
+  </g>
+</svg>
 <div class="vignette"></div>
+<div class="flash-overlay" aria-hidden="true"></div>
+<button type="button" class="mini-summary" id="mini-summary" hidden></button>
 
 <main id="app">
 
   <!-- STEP DOTS (shown once past the question) -->
   <nav class="punchcard" id="punchcard" aria-label="Progress" hidden>
+    <div class="punchcard-fill" aria-hidden="true"></div>
     <div class="punch" data-step="venue"><span></span><label>Venue</label></div>
     <div class="punch" data-step="movies"><span></span><label>Movies</label></div>
     <div class="punch" data-step="schedule"><span></span><label>Times</label></div>
@@ -28,27 +94,23 @@
   <!-- SCREEN: INTRO -->
   <section class="screen active" data-screen="intro">
     <div class="marquee-lights" aria-hidden="true"></div>
-    <div class="ticket ticket--solo">
-      <div class="ticket-stub"><span>ADMIT&nbsp;ONE</span></div>
-      <div class="ticket-divider" aria-hidden="true"></div>
+    <div class="ticket ticket--solo spotlight">
       <div class="ticket-body intro-body">
-        <p class="eyebrow">Now Showing</p>
-        <h1 class="display-title">Hypothetically<br>Speaking</h1>
-        <p class="subcopy">a very short film pitch, presented in one sitting</p>
-        <button class="btn btn-primary" id="btn-intro-next">Next <span class="arrow">→</span></button>
+        <p class="eyebrow">What if  </p>
+        <h1 class="display-title">Hypothetically<br>Speaking...</h1>
+        <p class="subcopy">a very short question,</p>
+        <button class="btn btn-primary" id="btn-intro-next">Hmmm? <span class="arrow">→</span></button>
       </div>
     </div>
   </section>
 
   <!-- SCREEN: THE QUESTION -->
   <section class="screen" data-screen="question">
-    <div class="ticket ticket--solo">
-      <div class="ticket-stub"><span>SCENE&nbsp;ONE</span></div>
-      <div class="ticket-divider" aria-hidden="true"></div>
+    <div class="ticket ticket--solo spotlight">
       <div class="ticket-body">
-        <p class="eyebrow">The Pitch</p>
-        <h2 class="q-title">Would you like to go on a movie date with me… platonically? 🍿</h2>
-        <p class="q-sub" id="dodge-caption">No pressure. Truly.</p>
+        <p class="eyebrow">Hey Ummm,</p>
+        <h2 class="q-title">Would you like to go on a movie date with me? 🍿</h2>
+        <p class="q-sub" id="dodge-caption" aria-live="polite">Platonically Speaking</p>
         <div class="choice-stage" id="choice-stage">
           <button class="btn btn-primary btn-yes" id="btn-yes">Yes 💛</button>
           <button class="btn btn-ghost btn-no" id="btn-no">No</button>
@@ -62,7 +124,7 @@
     <div class="modal-card">
       <p class="modal-emoji">🥺</p>
       <h3>Pretty, pretty please?</h3>
-      <p>Just one popcorn-sized outing. That's all I'm asking.</p>
+      <p>That's all I'm asking.</p>
       <div class="modal-actions">
         <button class="btn btn-primary" id="btn-please-yes">Okay, fine — yes 💛</button>
         <button class="btn btn-ghost" id="btn-please-no">Still no</button>
@@ -72,9 +134,7 @@
 
   <!-- SCREEN: SAD -->
   <section class="screen" data-screen="sad">
-    <div class="ticket ticket--solo">
-      <div class="ticket-stub"><span>END&nbsp;SCENE</span></div>
-      <div class="ticket-divider" aria-hidden="true"></div>
+    <div class="ticket ticket--solo spotlight">
       <div class="ticket-body">
         <p class="sad-emoji">🎬💔</p>
         <h2>That's okay.</h2>
@@ -86,23 +146,27 @@
 
   <!-- SCREEN: VENUE -->
   <section class="screen" data-screen="venue">
-    <div class="ticket">
-      <div class="ticket-stub"><span>SCENE&nbsp;TWO</span></div>
-      <div class="ticket-divider" aria-hidden="true"></div>
+    <div class="ticket spotlight">
       <div class="ticket-body">
         <p class="eyebrow">Step 1 of 5 — Pick a mall</p>
         <h2 class="step-title">Where should we watch?</h2>
         <div class="option-grid venue-grid">
-          <button class="option-card" data-venue="SM">
-            <span class="option-icon">🏬</span>
-            <span class="option-name">SM</span>
-            <span class="option-sub">SM City Bacolod</span>
-          </button>
-          <button class="option-card" data-venue="Ayala">
-            <span class="option-icon">🏙️</span>
-            <span class="option-name">Ayala</span>
-            <span class="option-sub">Ayala Malls Capitol Central</span>
-          </button>
+          <div class="venue-option-wrap">
+            <button class="option-card spotlight" data-venue="SM">
+              <span class="option-icon">🏬</span>
+              <span class="option-name">SM</span>
+              <span class="option-sub">SM City Bacolod</span>
+            </button>
+            <a class="venue-directions" href="https://www.google.com/maps/search/?api=1&query=SM+City+Bacolod" target="_blank" rel="noopener">📍 Directions ↗</a>
+          </div>
+          <div class="venue-option-wrap">
+            <button class="option-card spotlight" data-venue="Ayala">
+              <span class="option-icon">🏙️</span>
+              <span class="option-name">Ayala</span>
+              <span class="option-sub">Ayala Malls Capitol Central</span>
+            </button>
+            <a class="venue-directions" href="https://www.google.com/maps/search/?api=1&query=Ayala+Malls+Capitol+Central+Bacolod" target="_blank" rel="noopener">📍 Directions ↗</a>
+          </div>
         </div>
         <div class="nav-row">
           <button class="btn btn-link" data-back="question">← back</button>
@@ -114,14 +178,12 @@
 
   <!-- SCREEN: MOVIES -->
   <section class="screen" data-screen="movies">
-    <div class="ticket">
-      <div class="ticket-stub"><span>SCENE&nbsp;THREE</span></div>
-      <div class="ticket-divider" aria-hidden="true"></div>
+    <div class="ticket spotlight">
       <div class="ticket-body">
         <p class="eyebrow">Step 2 of 5 — Build the lineup</p>
         <h2 class="step-title">Pick 1, 2, or all 3</h2>
         <div class="option-grid movies-grid" id="movies-grid"></div>
-        <p class="movie-count" id="movie-count">0 selected</p>
+        <p class="movie-count" id="movie-count" aria-live="polite">0 selected</p>
         <div class="nav-row">
           <button class="btn btn-link" data-back="venue">← back</button>
           <button class="btn btn-primary" id="btn-movies-next" disabled>Next <span class="arrow">→</span></button>
@@ -132,15 +194,13 @@
 
   <!-- SCREEN: SCHEDULE -->
   <section class="screen" data-screen="schedule">
-    <div class="ticket">
-      <div class="ticket-stub"><span>SCENE&nbsp;FOUR</span></div>
-      <div class="ticket-divider" aria-hidden="true"></div>
+    <div class="ticket spotlight">
       <div class="ticket-body">
         <p class="eyebrow">Step 3 of 5 — Lock the schedule</p>
-        <h2 class="step-title">When's the marathon?</h2>
-        <p class="q-sub">Each pick gets its own date and showtime, just like booking them separately.</p>
+        <h2 class="step-title">When's each showing?</h2>
+        <p class="q-sub">Each pick gets its own date and time — separate outings, separate slots, whatever works.</p>
         <div class="schedule-list" id="schedule-list"></div>
-        <p class="schedule-note">Showtimes are sample slots based on typical <span id="schedule-venue-name">cinema</span> listings — worth double-checking the exact schedule closer to the date.</p>
+        <p class="schedule-note">Dates and times are wide open — pick anything that works. The chips under each movie are just typical <span id="schedule-venue-name">cinema</span> slots, there to speed things up, not to box you in.</p>
         <div class="nav-row">
           <button class="btn btn-link" data-back="movies">← back</button>
           <button class="btn btn-primary" id="btn-schedule-next" disabled>Next <span class="arrow">→</span></button>
@@ -151,19 +211,17 @@
 
   <!-- SCREEN: TRANSPORT -->
   <section class="screen" data-screen="transport">
-    <div class="ticket">
-      <div class="ticket-stub"><span>SCENE&nbsp;FIVE</span></div>
-      <div class="ticket-divider" aria-hidden="true"></div>
+    <div class="ticket spotlight">
       <div class="ticket-body">
         <p class="eyebrow">Step 4 of 5 — Getting there</p>
         <h2 class="step-title">How do we do transport?</h2>
         <div class="option-grid transport-grid">
-          <button class="option-card" data-transport="pickup">
+          <button class="option-card spotlight" data-transport="pickup">
             <span class="option-icon">🚗</span>
             <span class="option-name">I'll pick you up</span>
             <span class="option-sub">Swing by your place, ride over together</span>
           </button>
-          <button class="option-card" data-transport="meet">
+          <button class="option-card spotlight" data-transport="meet">
             <span class="option-icon">📍</span>
             <span class="option-name">We meet there</span>
             <span class="option-sub">See you at the entrance</span>
@@ -179,9 +237,7 @@
 
   <!-- SCREEN: SUMMARY -->
   <section class="screen" data-screen="summary">
-    <div class="ticket">
-      <div class="ticket-stub"><span>FINAL&nbsp;CUT</span></div>
-      <div class="ticket-divider" aria-hidden="true"></div>
+    <div class="ticket spotlight">
       <div class="ticket-body">
         <p class="eyebrow">Step 5 of 5 — Before we roll credits</p>
         <h2 class="step-title">Here's the plan</h2>
@@ -198,14 +254,15 @@
   <section class="screen" data-screen="celebrate">
     <div class="marquee-lights" aria-hidden="true"></div>
     <div class="confetti-field" id="confetti-field" aria-hidden="true"></div>
-    <div class="ticket ticket--solo">
-      <div class="ticket-stub"><span>IT'S&nbsp;A&nbsp;DATE</span></div>
-      <div class="ticket-divider" aria-hidden="true"></div>
+    <div class="ticket ticket--solo spotlight">
+      <div class="stamp" id="confirm-stamp" aria-hidden="true">Confirmed</div>
       <div class="ticket-body">
         <p class="eyebrow">Confirmed</p>
-        <h2 class="celebrate-title">It's a date! 🎉</h2>
+        <h2 class="celebrate-title">It's a date! <span class="celebrate-emoji">🎉</span></h2>
+        <p class="countdown-badge" id="countdown-badge" hidden></p>
         <dl class="recap" id="recap-final"></dl>
         <p class="q-sub">Can't wait — see you at the movies.</p>
+        <button class="btn btn-ghost" id="btn-share">Share the plan 📤</button>
       </div>
     </div>
   </section>
