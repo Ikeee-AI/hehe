@@ -98,6 +98,80 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+  // "locked" mirrors the look of :disabled but stays clickable, so a click
+  // on an unfulfilled step can shake the button and explain what's missing
+  // instead of just doing nothing.
+  function setLocked(btn, locked) {
+    btn.classList.toggle("locked", locked);
+    btn.setAttribute("aria-disabled", String(locked));
+  }
+  function nudge(btn, msg) {
+    btn.classList.remove("nudge");
+    void btn.offsetWidth; // restart the shake
+    btn.classList.add("nudge");
+    showToast(msg);
+    playTone(220, 0.14, "sine", 0.05);
+  }
+
+  /* ----------------------------------------------------------
+     SOUND — tiny WebAudio-synthesized UI tones, no external
+     assets. Muted state persists across visits.
+     ---------------------------------------------------------- */
+  let audioCtx = null;
+  let soundMuted = localStorage.getItem("hs-muted") === "true";
+
+  function getAudioCtx() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTone(freq, duration, type = "sine", peakGain = 0.08, delay = 0) {
+    if (soundMuted) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    const t0 = ctx.currentTime + delay;
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(peakGain, t0 + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.03);
+  }
+
+  const playClick = () => playTone(680, 0.07, "sine", 0.05);
+  const playChime = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.32, "sine", 0.065, i * 0.09));
+
+  const soundToggle = $("#sound-toggle");
+  function refreshSoundToggle() {
+    if (!soundToggle) return;
+    soundToggle.textContent = soundMuted ? "🔇" : "🔊";
+    soundToggle.setAttribute("aria-pressed", String(soundMuted));
+    soundToggle.setAttribute("aria-label", soundMuted ? "Unmute sound" : "Mute sound");
+  }
+  if (soundToggle) {
+    refreshSoundToggle();
+    soundToggle.addEventListener("click", () => {
+      soundMuted = !soundMuted;
+      localStorage.setItem("hs-muted", String(soundMuted));
+      refreshSoundToggle();
+      if (!soundMuted) playClick();
+    });
+  }
+  // One delegated listener covers every interactive surface instead of
+  // wiring a tone call into each individual click handler.
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    if (e.target.closest(".btn, .option-card, .movie-card, .time-pill, .punch.done, #mini-summary")) playClick();
+  });
+
   function showScreen(name) {
     const current = $(".screen.active");
     const next = document.querySelector(`.screen[data-screen="${name}"]`);
@@ -364,6 +438,29 @@
   });
 
   /* ----------------------------------------------------------
+     ROVING ARROW-KEY NAVIGATION — arrow keys hop focus between
+     sibling cards in the same grid; Home/End jump to the ends
+     ---------------------------------------------------------- */
+  document.addEventListener("keydown", (e) => {
+    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    const card = e.target.closest(".option-card, .movie-card");
+    if (!card) return;
+    const grid = card.parentElement;
+    const siblings = Array.from(grid.children).filter(el => el.matches(".option-card, .movie-card"));
+    const idx = siblings.indexOf(card);
+    if (idx === -1) return;
+    let nextIdx = idx;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") nextIdx = (idx + 1) % siblings.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") nextIdx = (idx - 1 + siblings.length) % siblings.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = siblings.length - 1;
+    if (nextIdx !== idx) {
+      e.preventDefault();
+      siblings[nextIdx].focus();
+    }
+  });
+
+  /* ----------------------------------------------------------
      VENUE
      ---------------------------------------------------------- */
   $$(".venue-grid .option-card").forEach(card => {
@@ -371,11 +468,12 @@
       $$(".venue-grid .option-card").forEach(c => c.classList.remove("selected"));
       card.classList.add("selected");
       state.venue = card.dataset.venue;
-      $("#btn-venue-next").disabled = false;
+      setLocked($("#btn-venue-next"), false);
       updateMiniSummary();
     });
   });
-  $("#btn-venue-next").addEventListener("click", () => {
+  $("#btn-venue-next").addEventListener("click", (e) => {
+    if (!state.venue) { nudge(e.currentTarget, "Pick a mall first 🏬"); return; }
     renderMoviesForVenue();
     showScreen("movies");
   });
@@ -484,10 +582,11 @@
     el.classList.add("pop");
     if (isFullHouse && !wasFullHouse) burstFrom(el, ["🎉", "✨", "🍿"], true);
     el.dataset.full = String(isFullHouse);
-    $("#btn-movies-next").disabled = n === 0;
+    setLocked($("#btn-movies-next"), n === 0);
   }
 
-  $("#btn-movies-next").addEventListener("click", () => {
+  $("#btn-movies-next").addEventListener("click", (e) => {
+    if (state.movies.size === 0) { nudge(e.currentTarget, "Pick at least one movie 🎬"); return; }
     renderScheduleScreen();
     showScreen("schedule");
   });
@@ -499,6 +598,18 @@
      ---------------------------------------------------------- */
   const scheduleList = $("#schedule-list");
   const todayISO = new Date().toISOString().split("T")[0];
+
+  // Countdown text lives here (used by the per-movie schedule chip); the
+  // day-math itself is daysUntil(), defined further down with its sibling
+  // buildCountdownBadge() — function declarations hoist, so this is safe.
+  function describeCountdown(dateStr) {
+    if (!dateStr) return null;
+    const days = daysUntil(dateStr);
+    if (days > 1) return `📅 ${days} days`;
+    if (days === 1) return "📅 Tomorrow";
+    if (days === 0) return "📅 Today";
+    return null;
+  }
 
   function renderScheduleScreen() {
     $("#schedule-venue-name").textContent = VENUE_NAMES[state.venue] || "cinema";
@@ -514,6 +625,7 @@
       block.innerHTML = `
         <div class="schedule-block-head">
           <h3>${movie.title}</h3>
+          <span class="schedule-countdown" hidden></span>
           <span class="schedule-ready" hidden>✓ Set</span>
           ${note ? `<span class="schedule-flag">🕰️ ${note}</span>` : ""}
         </div>
@@ -540,9 +652,13 @@
       const dateField = $(".schedule-date", block);
       const timeField = $(".schedule-time", block);
       const readyBadge = $(".schedule-ready", block);
+      const countdownBadge = $(".schedule-countdown", block);
       const refreshReady = () => {
         const s = state.schedule[movie.id];
         readyBadge.hidden = !(s && s.date && s.time);
+        const desc = s && describeCountdown(s.date);
+        countdownBadge.hidden = !desc;
+        if (desc) countdownBadge.textContent = desc;
       };
       dateField.addEventListener("change", () => {
         state.schedule[movie.id] = { ...(state.schedule[movie.id] || {}), date: dateField.value };
@@ -579,11 +695,18 @@
       const s = state.schedule[m.id];
       return !!(s && s.date && s.time);
     });
-    $("#btn-schedule-next").disabled = !ready;
+    setLocked($("#btn-schedule-next"), !ready);
     updateMiniSummary();
   }
 
-  $("#btn-schedule-next").addEventListener("click", () => showScreen("transport"));
+  $("#btn-schedule-next").addEventListener("click", (e) => {
+    const ready = selectedMovies().every(m => {
+      const s = state.schedule[m.id];
+      return !!(s && s.date && s.time);
+    });
+    if (!ready) { nudge(e.currentTarget, "Set a date and time for each pick 🗓️"); return; }
+    showScreen("transport");
+  });
 
   /* ----------------------------------------------------------
      TRANSPORT
@@ -593,11 +716,12 @@
       $$(".transport-grid .option-card").forEach(c => c.classList.remove("selected"));
       card.classList.add("selected");
       state.transport = card.dataset.transport;
-      $("#btn-transport-next").disabled = false;
+      setLocked($("#btn-transport-next"), false);
       updateMiniSummary();
     });
   });
-  $("#btn-transport-next").addEventListener("click", () => {
+  $("#btn-transport-next").addEventListener("click", (e) => {
+    if (!state.transport) { nudge(e.currentTarget, "How are we getting there? 🚗"); return; }
     buildRecap("#recap");
     showScreen("summary");
   });
@@ -630,6 +754,66 @@
         </div>
       </div>
     `).join("");
+  }
+
+  /* ----------------------------------------------------------
+     CONFIRMATION EMAIL — fired once, when the date gets confirmed.
+     Static site, no backend: FormSubmit.co relays the POST straight
+     to an inbox without any server-side code or API key. The very
+     first submission triggers a one-time activation email to that
+     inbox; every submission after that lands silently.
+     ---------------------------------------------------------- */
+  const CONFIRMATION_EMAIL = "sidelinearigorat@gmail.com";
+
+  function buildEmailPayload() {
+    const movies = selectedMovies();
+    const payload = {
+      _subject: "🎬 It's a date! Hypothetically Speaking — plan confirmed",
+      _template: "table",
+      _captcha: "false",
+      "Venue": VENUE_NAMES[state.venue] || state.venue,
+      "Transport": state.transport === "pickup" ? "I'll pick you up 🚗" : "We meet at the mall 📍",
+      "Confirmed at": new Date().toLocaleString()
+    };
+    movies.forEach((m, i) => {
+      const s = state.schedule[m.id] || {};
+      payload[`Movie ${i + 1}`] = m.title;
+      payload[`Movie ${i + 1} — when`] = `${formatDate(s.date)} · ${formatTime(s.time)}`;
+    });
+    return payload;
+  }
+
+  // FormSubmit answers with HTTP 200 even when it refuses the request (e.g.
+  // "page opened as a local file, not through a web server") — the failure
+  // is only visible in the JSON body, so a plain fetch().catch() never sees
+  // it. Check `success` explicitly, and fall back to a mailto: with the
+  // full plan pre-filled so a confirmation goes out one way or another.
+  function sendConfirmationEmail() {
+    const payload = buildEmailPayload();
+    fetch(`https://formsubmit.co/ajax/${CONFIRMATION_EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (!data || data.success === "false" || data.success === false) {
+          throw new Error((data && data.message) || "FormSubmit rejected the request");
+        }
+      })
+      .catch(err => {
+        console.warn("Confirmation email via FormSubmit didn't send, opening a mailto fallback instead:", err);
+        openMailtoFallback(payload);
+      });
+  }
+
+  function openMailtoFallback(payload) {
+    const subject = payload._subject;
+    const body = Object.entries(payload)
+      .filter(([key]) => !key.startsWith("_"))
+      .map(([key, value]) => `${key}: ${value}`)
+      .join("\n");
+    window.location.href = `mailto:${CONFIRMATION_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   function triggerFlash() {
@@ -709,6 +893,8 @@
     buildCountdownBadge();
     showScreen("celebrate");
     launchConfetti();
+    playChime();
+    sendConfirmationEmail();
     const stamp = $("#confirm-stamp");
     if (stamp) {
       stamp.classList.remove("stamp-in");
@@ -773,6 +959,12 @@
           const px = (e.clientX - rect.left) / rect.width - 0.5;
           const py = (e.clientY - rect.top) / rect.height - 0.5;
           spot.style.transform = `perspective(700px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) translateY(-3px) scale(1.015)`;
+        } else if (!reduceMotion && spot.classList.contains("ticket--solo")) {
+          // A much gentler tilt on the solo tickets — enough to feel like
+          // glass catching light, not so much it distracts from reading.
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          spot.style.transform = `perspective(1400px) rotateX(${(-py * 3).toFixed(2)}deg) rotateY(${(px * 3).toFixed(2)}deg)`;
         }
       }
 
@@ -801,7 +993,7 @@
     });
 
     document.addEventListener("pointerout", (e) => {
-      const el = e.target.closest(".option-card, .movie-card");
+      const el = e.target.closest(".option-card, .movie-card, .ticket--solo");
       if (!el || el.contains(e.relatedTarget)) return;
       el.style.transform = "";
     });

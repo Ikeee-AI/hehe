@@ -76,8 +76,10 @@
   </g>
 </svg>
 <div class="vignette"></div>
+<div class="film-grain" aria-hidden="true"></div>
 <div class="flash-overlay" aria-hidden="true"></div>
 <button type="button" class="mini-summary" id="mini-summary" hidden></button>
+<button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="Mute sound">🔊</button>
 
 <main id="app">
 
@@ -170,7 +172,7 @@
         </div>
         <div class="nav-row">
           <button class="btn btn-link" data-back="question">← back</button>
-          <button class="btn btn-primary" id="btn-venue-next" disabled>Next <span class="arrow">→</span></button>
+          <button class="btn btn-primary locked" id="btn-venue-next">Next <span class="arrow">→</span></button>
         </div>
       </div>
     </div>
@@ -186,7 +188,7 @@
         <p class="movie-count" id="movie-count" aria-live="polite">0 selected</p>
         <div class="nav-row">
           <button class="btn btn-link" data-back="venue">← back</button>
-          <button class="btn btn-primary" id="btn-movies-next" disabled>Next <span class="arrow">→</span></button>
+          <button class="btn btn-primary locked" id="btn-movies-next">Next <span class="arrow">→</span></button>
         </div>
       </div>
     </div>
@@ -203,7 +205,7 @@
         <p class="schedule-note">Dates and times are wide open — pick anything that works. The chips under each movie are just typical <span id="schedule-venue-name">cinema</span> slots, there to speed things up, not to box you in.</p>
         <div class="nav-row">
           <button class="btn btn-link" data-back="movies">← back</button>
-          <button class="btn btn-primary" id="btn-schedule-next" disabled>Next <span class="arrow">→</span></button>
+          <button class="btn btn-primary locked" id="btn-schedule-next">Next <span class="arrow">→</span></button>
         </div>
       </div>
     </div>
@@ -229,7 +231,7 @@
         </div>
         <div class="nav-row">
           <button class="btn btn-link" data-back="schedule">← back</button>
-          <button class="btn btn-primary" id="btn-transport-next" disabled>Next <span class="arrow">→</span></button>
+          <button class="btn btn-primary locked" id="btn-transport-next">Next <span class="arrow">→</span></button>
         </div>
       </div>
     </div>
